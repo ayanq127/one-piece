@@ -1,0 +1,170 @@
+@import "tailwindcss";
+
+@theme {
+  /* One Piece palette */
+  --color-op-navy: #0a0e1a;
+  --color-op-gold: #d4a017;
+  --color-bright-straw: #ffd700;
+  --color-marine-red: #c0392b;
+  --color-parchment: #f5deb3;
+  --color-ocean-blue: #1b4f8a;
+
+  --font-pirate: var(--font-pirata);
+  --font-epic: var(--font-cinzel);
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-op-navy);
+  color: var(--color-parchment);
+  font-family: var(--font-cinzel), Georgia, serif;
+  overflow-x: hidden;
+}
+
+::selection {
+  background-color: var(--color-op-gold);
+  color: var(--color-op-navy);
+}
+
+/* ---------- Parchment / weathered utilities ---------- */
+.font-pirate {
+  font-family: var(--font-pirata), "Times New Roman", serif;
+}
+.font-epic {
+  font-family: var(--font-cinzel), Georgia, serif;
+}
+
+/* Aged wanted-poster paper */
+.parchment {
+  background-color: var(--color-parchment);
+  background-image:
+    radial-gradient(
+      circle at 20% 15%,
+      rgba(120, 80, 20, 0.18),
+      transparent 55%
+    ),
+    radial-gradient(
+      circle at 85% 80%,
+      rgba(90, 50, 10, 0.22),
+      transparent 50%
+    ),
+    radial-gradient(
+      circle at 50% 50%,
+      rgba(160, 120, 60, 0.08),
+      transparent 70%
+    );
+  color: #2a1d0c;
+}
+
+/* Torn-edge paper via clip-path */
+.torn-edges {
+  clip-path: polygon(
+    0% 4%,
+    3% 1%,
+    9% 3%,
+    16% 0%,
+    24% 3%,
+    33% 1%,
+    42% 4%,
+    51% 1%,
+    60% 3%,
+    69% 0%,
+    78% 3%,
+    87% 1%,
+    95% 3%,
+    100% 1%,
+    99% 9%,
+    100% 18%,
+    97% 28%,
+    100% 38%,
+    98% 48%,
+    100% 60%,
+    97% 72%,
+    100% 84%,
+    99% 94%,
+    100% 100%,
+    93% 98%,
+    84% 100%,
+    74% 97%,
+    63% 100%,
+    52% 98%,
+    41% 100%,
+    31% 97%,
+    21% 100%,
+    11% 98%,
+    3% 100%,
+    0% 96%,
+    2% 86%,
+    0% 74%,
+    3% 62%,
+    0% 50%,
+    2% 38%,
+    0% 26%,
+    3% 15%
+  );
+}
+
+/* Ink stamp label */
+.ink-stamp {
+  border: 3px solid var(--color-marine-red);
+  color: var(--color-marine-red);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  box-shadow: inset 0 0 0 1px rgba(192, 57, 43, 0.4);
+  mix-blend-mode: multiply;
+}
+
+/* Gold framed panel */
+.gold-frame {
+  border: 1px solid var(--color-op-gold);
+  box-shadow:
+    0 0 0 1px rgba(212, 160, 23, 0.25),
+    0 0 30px rgba(212, 160, 23, 0.12),
+    inset 0 0 40px rgba(0, 0, 0, 0.45);
+}
+
+/* Blinking warning tag */
+@keyframes op-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.25;
+  }
+}
+.blink {
+  animation: op-blink 1.1s steps(1, end) infinite;
+}
+
+/* Marine kanji watermark drift */
+@keyframes kanji-drift {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0.05;
+  }
+  50% {
+    opacity: 0.09;
+  }
+  100% {
+    transform: translateY(-12px) rotate(2deg);
+    opacity: 0.05;
+  }
+}
+.kanji-watermark {
+  animation: kanji-drift 9s ease-in-out infinite;
+}
+
+/* Distressed text shadow for headings */
+.distressed {
+  text-shadow:
+    0 2px 0 rgba(0, 0, 0, 0.35),
+    0 0 18px rgba(212, 160, 23, 0.25);
+}
